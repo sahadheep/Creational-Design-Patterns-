@@ -1,0 +1,14 @@
+Disadvantages of Prototype Registry
+
+1. Extra Layer
+- A separate registry class must be introduced and maintained.
+- This adds one more abstraction to understand in the design.
+
+2. Memory Usage
+- Prototypes are stored inside the registry.
+- Keeping many prototypes in memory can increase memory consumption.
+
+3. Clone Logic Still Required
+- Registry only stores and returns prototypes.
+- Each concrete prototype still needs correct clone logic.
+- Deep-copy complexity does not disappear; mutable nested fields must still be handled carefully.

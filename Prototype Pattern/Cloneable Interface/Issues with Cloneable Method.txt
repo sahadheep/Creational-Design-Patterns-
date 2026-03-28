@@ -1,0 +1,64 @@
+Issues When Using Java Cloneable + clone() Method
+
+1. Shallow Copy by Default
+- super.clone() performs a shallow copy.
+- Object references are copied, not the actual nested objects.
+- If a class has mutable fields (like List, Map, custom objects), original and clone may share the same internal data.
+
+Example:
+class Sheep {
+    List<String> items;
+}
+
+After cloning with shallow copy:
+clone.items == original.items   // same reference
+
+Impact:
+- Changing items in clone can also change original.
+- Leads to unexpected side effects and hard-to-find bugs.
+
+2. Confusing Design of Cloneable API
+- Cloneable is a marker interface (no methods to implement).
+- clone() is defined in Object and is protected.
+- Each class must manually override clone() and often make it public/protected as needed.
+
+Impact:
+- API is non-intuitive.
+- Easy to misuse or forget required override/access changes.
+
+3. Unsafe Type Casting
+Common usage:
+Sheep clone = (Sheep) original.clone();
+
+Impact:
+- Requires explicit cast from Object.
+- Can cause runtime ClassCastException if misused.
+- Not as type-safe as constructors/factory methods.
+
+4. Checked Exception Complexity
+clone() can throw CloneNotSupportedException.
+
+Impact:
+- Adds boilerplate try/catch or throws declarations.
+- Increases complexity for a common object-copying task.
+
+5. Deep Copy Requires Extra Manual Code
+To avoid shared references, deep copy must be implemented field-by-field.
+
+Example deep-copy style:
+@Override
+protected Object clone() throws CloneNotSupportedException {
+    Sheep cloned = (Sheep) super.clone();
+    cloned.items = new ArrayList<>(this.items); // deep copy for list
+    return cloned;
+}
+
+Impact:
+- More complex and error-prone for large object graphs.
+- Easy to miss nested mutable fields.
+
+Recommended Alternatives (usually cleaner)
+- Copy constructor: new Sheep(existingSheep)
+- Static factory method: Sheep.copyOf(existingSheep)
+- Builder pattern for controlled copying
+- Serialization-based copy (only in specific scenarios)

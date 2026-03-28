@@ -1,0 +1,13 @@
+# Java build artifacts
+*.class
+
+# Optional serialized output used in examples
+*.ser
+
+# IDE/runtime output folders
+out/
+bin/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

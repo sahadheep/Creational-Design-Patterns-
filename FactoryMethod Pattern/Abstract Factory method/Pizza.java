@@ -1,0 +1,3 @@
+interface Pizza {
+    void prepare();
+}
